@@ -13,7 +13,7 @@ use std::io::{Read, Write};
       for stream in listener.incoming() {
           match stream {
               Ok(stream) => {
-                  //println!("accepted new connection");
+                  println!("accepted new connection");
                 handle_write(stream);
               }
               Err(e) => {
