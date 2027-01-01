@@ -13,7 +13,8 @@ use std::io::{Read, Write};
       for stream in listener.incoming() {
           match stream {
               Ok(stream) => {
-                  println!("accepted new connection");
+
+                println!("accepted new connection");
                 handle_write(stream);
               }
               Err(e) => {
@@ -24,7 +25,26 @@ use std::io::{Read, Write};
 }
 
 fn handle_write(mut stream: TcpStream) {
-    let out = "+PONG\r\n";
 
-    stream.write_all(out.as_bytes());
+    let mut buf = [0u8;1024];
+    loop {
+
+        let bytes_read = stream.read(&mut buf);
+
+
+        match bytes_read {
+            Ok(0) => {
+                break
+            }
+            Ok(_n) => {
+                let out: &str = "+PONG\r\n";
+                stream.write_all(out.as_bytes()).unwrap();
+            }
+            Err(e) => {
+                println!("error {}", e);
+                break
+            }
+        }
+
+    }
 }
