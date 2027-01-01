@@ -1,6 +1,7 @@
 #![allow(unused_imports)]
 use std::net::{TcpListener, TcpStream};
 use std::io::{Read, Write};
+use std::thread;
 
  fn main() {
      // You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -14,8 +15,10 @@ use std::io::{Read, Write};
           match stream {
               Ok(stream) => {
 
-                println!("accepted new connection");
-                handle_write(stream);
+                thread::spawn(move || {
+                    println!("accepted new connection");
+                    handle_write(stream);
+                });
               }
               Err(e) => {
                   println!("error: {}", e);
